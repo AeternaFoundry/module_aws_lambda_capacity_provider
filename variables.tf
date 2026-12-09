@@ -19,6 +19,10 @@ Optional:
         - excluded_instance_types (optional)
     - permissions_config (block):
         - capacity_provider_operator_role_arn (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc_config (block):
         - security_group_ids (required)
         - subnet_ids (required)
@@ -45,6 +49,11 @@ EOT
     permissions_config = optional(list(object({
       capacity_provider_operator_role_arn = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     vpc_config = optional(list(object({
       security_group_ids = set(string)
       subnet_ids         = set(string)
